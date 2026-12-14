@@ -1,0 +1,19 @@
+{
+  "name": "Belvedere Café",
+  "short_name": "Belvedere",
+  "description": "Menu, eventi e prenotazioni del Belvedere Café di Grotte.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f2e7",
+  "theme_color": "#14342a",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
