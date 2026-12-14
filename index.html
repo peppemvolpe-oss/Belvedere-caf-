@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#14342a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Belvedere">
+<meta name="description" content="Belvedere Café, Grotte: menu, eventi e prenotazioni. Installa l’app sulla schermata Home.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Belvedere">
 <title>Belvedere Café — Grotte, Sicilia</title>
 <meta name="description" content="Belvedere Café a Grotte: oggi al locale, menu completo, eventi e prenotazioni via WhatsApp. Via Francesco Crispi 151, Grotte (AG).">
 <meta name="author" content="Giuseppe Volpe">
@@ -96,6 +107,31 @@ h2{font-size:32px;line-height:1.05;font-weight:700;color:var(--green)}
 .quick svg{width:21px;height:21px;color:var(--terra)}
 .quick a.primary{background:var(--green);color:#fdf8ea;border-color:var(--green)}
 .quick a.primary svg{color:var(--gold2)}
+
+/* installa app */
+.install-card{scroll-margin-top:96px;background:linear-gradient(145deg,#fff8e6,#f3e7c8);border:1px solid #dfc98d;
+  border-radius:22px;padding:17px 16px 16px;margin-top:14px;box-shadow:0 10px 28px rgba(20,52,42,.12)}
+.install-head{display:flex;gap:13px;align-items:flex-start}
+.install-icon{flex:none;width:56px;height:56px;border-radius:17px;background:var(--green);color:var(--gold2);
+  display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:700;line-height:1;
+  box-shadow:inset 0 0 0 1px rgba(227,196,124,.55)}
+.install-head .kicker{margin-bottom:3px}
+.install-card h3{font-size:28px;color:var(--green);line-height:1.05}
+.install-card p{color:#5f5a43;line-height:1.52;margin:6px 0 0;font-size:14.5px}
+.install-btn{width:100%;margin-top:14px;background:var(--green);color:#fdf8ea;box-shadow:0 8px 20px rgba(20,52,42,.25)}
+.install-btn svg{width:20px;height:20px;color:var(--gold2);flex:none}
+.install-btn[hidden]{display:none}
+.install-status{display:none;margin-top:11px;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;font-weight:600}
+.install-status.show{display:block;background:#e6f3ea;color:#175c36;border:1px solid #bfe0cc}
+.install-status.warn{background:#fdf0e4;color:#7a4a12;border-color:#ecd2ae}
+.install-steps{margin-top:14px;display:grid;grid-template-columns:1fr;gap:9px}
+.install-steps[hidden]{display:none}
+@media(min-width:480px){.install-steps{grid-template-columns:1fr 1fr}}
+.install-step{background:rgba(255,253,247,.82);border:1px solid #e3d3a8;border-radius:15px;padding:12px 13px}
+.install-step.relevant{border-color:var(--gold);background:#fffdf7;box-shadow:0 6px 18px rgba(196,154,63,.22)}
+.install-step strong{display:block;color:var(--green);font-size:14px}
+.install-step span{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:4px}
+.install-note{font-size:12.5px!important;color:#7a7257!important;margin-top:10px!important}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px}
 .card h3{font-size:25px;color:var(--green);line-height:1.1}
@@ -326,6 +362,35 @@ footer a{font-weight:700;color:var(--green)}
           <span data-i18n="directions">Indicazioni</span>
         </a>
       </div>
+
+      <section style="padding-top:0">
+        <div class="install-card" id="installCard">
+          <div class="install-head">
+            <div class="install-icon" aria-hidden="true">B</div>
+            <div>
+              <p class="kicker" data-i18n="installKicker">Belvedere sul telefono</p>
+              <h3 id="installTitle" data-i18n="installTitle">Installa l’app Belvedere</h3>
+              <p id="installText" data-i18n="installText">Menu, eventi e prenotazioni sempre a portata di mano, con l’icona sulla schermata Home. Gratis, senza passare dagli store.</p>
+            </div>
+          </div>
+          <button class="btn install-btn" type="button" id="installBtn" aria-expanded="false" aria-controls="installSteps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span data-i18n="installBtn">Installa l’app</span>
+          </button>
+          <div class="install-status" id="installStatus" role="status" aria-live="polite"></div>
+          <div class="install-steps" id="installSteps" hidden>
+            <div class="install-step" id="installStepIos">
+              <strong data-i18n="installIosTitle">iPhone e iPad · Safari</strong>
+              <span data-i18n="installIosText">Tocca Condividi, poi “Aggiungi alla schermata Home” e conferma con “Aggiungi”.</span>
+            </div>
+            <div class="install-step" id="installStepAndroid">
+              <strong data-i18n="installAndroidTitle">Android · Chrome</strong>
+              <span data-i18n="installAndroidText">Apri il menu ⋮, tocca “Installa app” (o “Aggiungi a schermata Home”) e conferma.</span>
+            </div>
+          </div>
+          <p class="install-note" id="installNote" data-i18n="installNote" hidden>Se sei dentro Instagram o Facebook, apri prima questa pagina in Safari o Chrome.</p>
+        </div>
+      </section>
 
       <section>
         <div class="card today-card">
@@ -916,6 +981,59 @@ today:{0:["Sonntag im Belvedere","Langsames Frühstück, Mittagessen mit Freunde
 moment:{morning:"Es ist Frühstückszeit",lunch:"Es ist Mittagszeit",aperitivo:"Es ist Aperitivo-Zeit",evening:"Es ist Abendzeit",night:"Die Nacht ist noch jung"}}
 };
 
+/* Installa l'app (PWA) */
+var INSTALL_I18N = {
+it:{installKicker:"Belvedere sul telefono",installTitle:"Installa l’app Belvedere",
+installText:"Menu, eventi e prenotazioni sempre a portata di mano, con l’icona sulla schermata Home. Gratis, senza passare dagli store.",
+installBtn:"Installa l’app",
+installIosTitle:"iPhone e iPad · Safari",
+installIosText:"Tocca Condividi, poi “Aggiungi alla schermata Home” e conferma con “Aggiungi”.",
+installAndroidTitle:"Android · Chrome",
+installAndroidText:"Apri il menu ⋮, tocca “Installa app” (o “Aggiungi a schermata Home”) e conferma.",
+installNote:"Se sei dentro Instagram o Facebook, apri prima questa pagina in Safari o Chrome.",
+installAlreadyTitle:"App già installata",
+installAlreadyText:"Stai usando l’app Belvedere dalla schermata Home: menu, eventi e prenotazioni sono già a portata di mano.",
+installAccepted:"Perfetto: l’installazione è partita. Tra poco trovi l’icona Belvedere sulla schermata Home.",
+installDismissed:"Installazione annullata. Puoi riprovare quando vuoi, oppure seguire le istruzioni qui sotto."},
+en:{installKicker:"Belvedere on your phone",installTitle:"Install the Belvedere app",
+installText:"Menu, events and bookings always at hand, with the icon on your Home screen. Free, no app store needed.",
+installBtn:"Install the app",
+installIosTitle:"iPhone & iPad · Safari",
+installIosText:"Tap Share, then “Add to Home Screen” and confirm with “Add”.",
+installAndroidTitle:"Android · Chrome",
+installAndroidText:"Open the ⋮ menu, tap “Install app” (or “Add to Home screen”) and confirm.",
+installNote:"If you are inside Instagram or Facebook, open this page in Safari or Chrome first.",
+installAlreadyTitle:"App already installed",
+installAlreadyText:"You are using the Belvedere app from your Home screen: menu, events and bookings are already at hand.",
+installAccepted:"Great: installation has started. The Belvedere icon will appear on your Home screen shortly.",
+installDismissed:"Installation cancelled. You can try again anytime, or follow the instructions below."},
+fr:{installKicker:"Belvedere sur votre téléphone",installTitle:"Installez l’app Belvedere",
+installText:"Menu, événements et réservations toujours à portée de main, avec l’icône sur l’écran d’accueil. Gratuit, sans passer par les stores.",
+installBtn:"Installer l’app",
+installIosTitle:"iPhone et iPad · Safari",
+installIosText:"Touchez Partager, puis « Sur l’écran d’accueil » et confirmez avec « Ajouter ».",
+installAndroidTitle:"Android · Chrome",
+installAndroidText:"Ouvrez le menu ⋮, touchez « Installer l’application » (ou « Ajouter à l’écran d’accueil ») et confirmez.",
+installNote:"Si vous êtes dans Instagram ou Facebook, ouvrez d’abord cette page dans Safari ou Chrome.",
+installAlreadyTitle:"App déjà installée",
+installAlreadyText:"Vous utilisez l’app Belvedere depuis l’écran d’accueil : menu, événements et réservations sont déjà à portée de main.",
+installAccepted:"Parfait : l’installation a commencé. L’icône Belvedere apparaîtra bientôt sur votre écran d’accueil.",
+installDismissed:"Installation annulée. Vous pouvez réessayer quand vous voulez, ou suivre les instructions ci-dessous."},
+de:{installKicker:"Belvedere auf deinem Handy",installTitle:"Belvedere-App installieren",
+installText:"Menü, Events und Reservierungen immer griffbereit, mit dem Symbol auf dem Home-Bildschirm. Kostenlos, ganz ohne App Store.",
+installBtn:"App installieren",
+installIosTitle:"iPhone & iPad · Safari",
+installIosText:"Tippe auf Teilen, dann auf „Zum Home-Bildschirm“ und bestätige mit „Hinzufügen“.",
+installAndroidTitle:"Android · Chrome",
+installAndroidText:"Öffne das ⋮-Menü, tippe auf „App installieren“ (oder „Zum Startbildschirm hinzufügen“) und bestätige.",
+installNote:"Wenn du in Instagram oder Facebook bist, öffne diese Seite zuerst in Safari oder Chrome.",
+installAlreadyTitle:"App bereits installiert",
+installAlreadyText:"Du nutzt die Belvedere-App vom Home-Bildschirm: Menü, Events und Reservierungen sind schon griffbereit.",
+installAccepted:"Perfekt: Die Installation läuft. Das Belvedere-Symbol erscheint gleich auf deinem Home-Bildschirm.",
+installDismissed:"Installation abgebrochen. Du kannst es jederzeit erneut versuchen oder die Anleitung unten befolgen."}
+};
+Object.keys(INSTALL_I18N).forEach(function(l){ Object.assign(I18N[l], INSTALL_I18N[l]); });
+
 /* Sezione Peppe / Fox Store */
 var PEPPE_I18N = {
 it:{tabPeppe:"Per attività",peppeKicker:"Sito creato da Peppe",peppeTitle:"Hai un’attività? La porto online.",
@@ -1343,6 +1461,106 @@ document.getElementById("peppeFootBtn").addEventListener("click", function(){
   go("peppe");
 });
 
+/* --- installa l'app (PWA) --- */
+var deferredInstallPrompt = null;
+var installState = "idle"; /* idle | accepted | dismissed | installed */
+var installStepsOpen = false;
+function isStandaloneApp(){
+  try{
+    return window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: minimal-ui)").matches ||
+      window.navigator.standalone === true;
+  }catch(e){ return window.navigator.standalone === true; }
+}
+function renderInstall(){
+  var title = document.getElementById("installTitle"),
+      text = document.getElementById("installText"),
+      btn = document.getElementById("installBtn"),
+      status = document.getElementById("installStatus"),
+      steps = document.getElementById("installSteps"),
+      note = document.getElementById("installNote");
+  if(!title || !btn) return;
+  var ua = navigator.userAgent || "";
+  var isIos = /iphone|ipad|ipod/i.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  document.getElementById("installStepIos").classList.toggle("relevant", isIos);
+  document.getElementById("installStepAndroid").classList
+    .toggle("relevant", /android/i.test(ua));
+  status.className = "install-status";
+  if(isStandaloneApp() || installState === "installed"){
+    title.textContent = t("installAlreadyTitle");
+    text.textContent = t("installAlreadyText");
+    btn.hidden = true; steps.hidden = true; note.hidden = true;
+    return;
+  }
+  title.textContent = t("installTitle");
+  text.textContent = t("installText");
+  if(installState === "accepted"){
+    btn.hidden = true; steps.hidden = true; note.hidden = true;
+    status.textContent = t("installAccepted");
+    status.classList.add("show");
+    return;
+  }
+  btn.hidden = false;
+  btn.setAttribute("aria-expanded", installStepsOpen ? "true" : "false");
+  steps.hidden = !installStepsOpen;
+  note.hidden = !installStepsOpen;
+  if(installState === "dismissed"){
+    status.textContent = t("installDismissed");
+    status.classList.add("show", "warn");
+  }
+}
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if(installState === "dismissed") installState = "idle";
+  renderInstall();
+});
+window.addEventListener("appinstalled", function(){
+  deferredInstallPrompt = null;
+  installState = "installed";
+  installStepsOpen = false;
+  renderInstall();
+});
+try{
+  var standaloneQuery = window.matchMedia("(display-mode: standalone)");
+  if(standaloneQuery.addEventListener)
+    standaloneQuery.addEventListener("change", renderInstall);
+}catch(e){}
+document.getElementById("installBtn").addEventListener("click", function(){
+  if(deferredInstallPrompt){
+    var promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null; /* il prompt si può usare una sola volta */
+    try{
+      /* BeforeInstallPromptEvent: mostra il prompt nativo di installazione */
+      var showInstallPrompt = promptEvent.prompt.bind(promptEvent);
+      showInstallPrompt();
+      Promise.resolve(promptEvent.userChoice).then(function(choice){
+        if(choice && choice.outcome === "accepted"){
+          installState = "accepted"; installStepsOpen = false;
+        }else{
+          installState = "dismissed"; installStepsOpen = true;
+        }
+        renderInstall();
+      }).catch(function(){
+        installStepsOpen = true; renderInstall();
+      });
+    }catch(e){
+      installStepsOpen = true; renderInstall();
+    }
+    return;
+  }
+  /* niente prompt nativo (iPhone, o browser che non lo offre): istruzioni */
+  installStepsOpen = !installStepsOpen;
+  renderInstall();
+  if(installStepsOpen){
+    var card = document.getElementById("installCard");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(card && card.scrollIntoView)
+      card.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+  }
+});
+
 /* --- lingua --- */
 function fillSelects(){
   var mode = document.getElementById("ordMode");
@@ -1375,7 +1593,7 @@ function setLang(next){
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
     el.placeholder = t(el.dataset.i18nPh); });
   fillSelects(); renderStatus(); renderHours(); renderCats(); syncCart();
-  renderInstagram();
+  renderInstagram(); renderInstall();
   if(document.getElementById("view-eventi").classList.contains("active"))
     mountInstagram();
 }
@@ -1389,6 +1607,14 @@ function measureTopbar(){var tb=document.querySelector(".topbar");
 window.addEventListener("resize",measureTopbar);
 setLang("it"); measureTopbar(); setTimeout(measureTopbar,400);
 setInterval(renderStatus, 60000);
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
